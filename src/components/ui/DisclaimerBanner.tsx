@@ -10,7 +10,7 @@ import { getTranslation } from '@/data/courses';
  */
 
 interface DisclaimerBannerProps {
-  variant?: 'header' | 'footer' | 'inline';
+  variant?: 'header' | 'footer' | 'inline' | 'ticker';
 }
 
 export const DisclaimerBanner: React.FC<DisclaimerBannerProps> = ({ variant = 'footer' }) => {
@@ -45,6 +45,31 @@ export const DisclaimerBanner: React.FC<DisclaimerBannerProps> = ({ variant = 'f
           <p className="text-sm font-medium text-center">
             {disclaimer}
           </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Ticker variant - Scrolling announcement bar
+  if (variant === 'ticker') {
+    return (
+      <div className="w-full bg-amber-50 border-b border-amber-200 overflow-hidden h-10 flex items-center">
+        <div className="ticker-wrapper">
+          <div className="ticker-content">
+            <div className="flex items-center gap-3 whitespace-nowrap px-4">
+              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+              <span className="text-sm font-medium text-amber-900">
+                Important Notice: {disclaimer} • This is for educational purposes only • Not professional financial advice
+              </span>
+            </div>
+            {/* Duplicate for seamless loop */}
+            <div className="flex items-center gap-3 whitespace-nowrap px-4">
+              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+              <span className="text-sm font-medium text-amber-900">
+                Important Notice: {disclaimer} • This is for educational purposes only • Not professional financial advice
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     );

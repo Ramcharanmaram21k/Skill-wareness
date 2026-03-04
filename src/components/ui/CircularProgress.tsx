@@ -75,7 +75,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255, 255, 255, 0.3)"
+          stroke="rgb(229, 231, 235)"
           strokeWidth={strokeWidth}
         />
 
@@ -85,7 +85,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
           cy={size / 2}
           r={radius - 2}
           fill="none"
-          stroke="rgba(255, 255, 255, 0.1)"
+          stroke="rgb(243, 244, 246)"
           strokeWidth={strokeWidth - 4}
         />
 
@@ -106,9 +106,9 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
         {/* Gradient definition - Premium colors */}
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="50%" stopColor="#93c5fd" />
-            <stop offset="100%" stopColor="#60a5fa" />
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="50%" stopColor="#2563eb" />
+            <stop offset="100%" stopColor="#1d4ed8" />
           </linearGradient>
 
           {/* Glow filter */}
@@ -126,7 +126,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
       {showPercentage && (
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <motion.span
-            className="text-3xl font-bold text-white"
+            className="text-3xl font-bold text-blue-600"
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
@@ -134,7 +134,7 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
             {Math.round(animatedProgress)}%
           </motion.span>
           <motion.span
-            className="text-xs text-blue-100 mt-1"
+            className="text-xs text-gray-600 mt-1"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
